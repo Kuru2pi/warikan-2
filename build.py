@@ -30,7 +30,7 @@ page = '''<!doctype html>
 body{margin:0;min-height:100vh;display:grid;place-items:center;color:#27222F;font:400 16px/1.6 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box;-webkit-font-smoothing:antialiased;
   background:radial-gradient(38% 30% at 12% 6%,#FFD8C9 0%,rgba(255,216,201,0) 70%),radial-gradient(42% 34% at 92% 12%,#DCD3FF 0%,rgba(220,211,255,0) 70%),radial-gradient(48% 40% at 85% 78%,#CBEFE5 0%,rgba(203,239,229,0) 70%),radial-gradient(40% 36% at 8% 70%,#FFD3E5 0%,rgba(255,211,229,0) 70%),#F6F1F8}
 form{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.8);border-radius:32px;padding:30px 24px 24px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 18px 40px rgba(120,90,170,.16),inset 0 1px 0 rgba(255,255,255,.9);text-align:center}
-.duo{display:inline-flex;margin-bottom:12px}.av{display:inline-block;width:76px;height:76px;border-radius:50%;overflow:hidden;line-height:0;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 22px rgba(70,50,110,.15)}.av svg{width:100%;height:100%}.av+.av{margin-left:-18px}
+.duo{display:inline-block;margin-bottom:6px}.mascot{display:inline-block;width:120px;height:120px;line-height:0;animation:bob 3.2s ease-in-out infinite}.mascot svg{width:100%;height:100%;overflow:visible}@keyframes bob{50%{transform:translateY(-5px)}}
 small{display:block;font-family:"Outfit",sans-serif;font-size:10px;letter-spacing:.24em;color:#8E879B}
 h1{font-size:21px;margin:2px 0 4px;font-weight:700;letter-spacing:.06em}p{font-size:12px;color:#8E879B;margin:0 0 18px}
 input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:0;border-radius:18px;background:#fff;min-height:52px;outline:0;text-align:center;box-shadow:0 6px 16px rgba(70,50,110,.08)}
@@ -49,23 +49,23 @@ button{margin-top:16px;width:100%;min-height:54px;border:0;border-radius:20px;ba
 <script>
 // 合言葉の画面のミニキャラ。アプリ本体と名前がぶつからないよう関数の中に閉じ込める
 (()=>{
-const HAIR={a:'#4A3428',b:'#5C3A48'},CHARA_BG={a:'#CDEFE5',b:'#FCD7E6'};
-function chara(id,mood='normal',size=''){
-  const h=HAIR[id]||'#444';
-  const back=id==='b'?`<path d="M12 40C9 19 21 11 32 11s23 8 20 29l2 16c-6 2-10 0-12-4H22c-2 4-6 6-12 4z" fill="${h}"/>`:'';
-  const front=id==='b'
-    ?`<path d="M15 35c0-13 8-20 17-20s17 7 17 20c-3-6-8-9-14-9-2 3-8 4-12 2-4 1-7 4-8 7z" fill="${h}"/><circle cx="45" cy="19" r="4.4" fill="#FFD66B"/><circle cx="47.2" cy="17.6" r="3.8" fill="${h}"/>`
-    :`<path d="M14 37c-1-15 8-23 18-23s19 8 18 23c-3-6-6-9-10-10-4 4-12 4-16 0-4 1-8 4-10 10z" fill="${h}"/><path d="M31 14c-3-6 4-10 7-6 2 3-1 6-3 4" fill="none" stroke="${h}" stroke-width="2.6" stroke-linecap="round"/>`;
-  const eyes=mood==='happy'
-    ?`<path d="M23 39q2.5-3.2 5 0M36 39q2.5-3.2 5 0" fill="none" stroke="#3B2F2A" stroke-width="2" stroke-linecap="round"/>`
-    :`<ellipse cx="25.5" cy="38.5" rx="1.9" ry="2.5" fill="#3B2F2A"/><ellipse cx="38.5" cy="38.5" rx="1.9" ry="2.5" fill="#3B2F2A"/><circle cx="26.1" cy="37.6" r=".7" fill="#fff"/><circle cx="39.1" cy="37.6" r=".7" fill="#fff"/>`;
-  const mouth=mood==='happy'?`<path d="M28.5 44q3.5 5 7 0z" fill="#E8706F"/>`
-    :mood==='sweat'?`<path d="M28.5 46q1.75-1.6 3.5 0t3.5 0" fill="none" stroke="#3B2F2A" stroke-width="1.6" stroke-linecap="round"/>`
-    :`<path d="M29.5 45q2.5 2 5 0" fill="none" stroke="#3B2F2A" stroke-width="1.6" stroke-linecap="round"/>`;
-  const sweat=mood==='sweat'?`<path d="M50 27c2 3 3 5 1.5 6.5s-4 0-3.5-2c.3-1.5 1-2.6 2-4.5z" fill="#9FD3FF"/>`:'';
-  return `<span class="av av-${id} ${size}" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${CHARA_BG[id]||'#eee'}"/><g transform="translate(32 35) scale(1.12) translate(-32 -35)">${back}<ellipse cx="32" cy="37.5" rx="16.5" ry="15.5" fill="#FFE7D9"/>${front}<ellipse cx="21.5" cy="43" rx="3" ry="1.8" fill="#FF9AAE" opacity=".55"/><ellipse cx="42.5" cy="43" rx="3" ry="1.8" fill="#FF9AAE" opacity=".55"/>${eyes}${mouth}${sweat}</g></svg></span>`;
+let mascotSeq=0;
+function mascot(mood='normal',size=''){
+  const k='m'+(++mascotSeq);
+  const eye=(x,shut)=>shut?`<path d="M${x-4} 61q4-4.5 8 0" fill="none" stroke="#2B2440" stroke-width="2.6" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="60" rx="3.3" ry="4.4" fill="#2B2440"/><circle cx="${x+1.1}" cy="58.4" r="1.2" fill="#fff"/>`;
+  const eyes=mood==='happy'?eye(40,1)+eye(60,1):mood==='wink'?eye(40,0)+eye(60,1):eye(40,0)+eye(60,0);
+  const mouth=mood==='normal'?`<path d="M46 68q4 3.5 8 0" fill="none" stroke="#2B2440" stroke-width="2.2" stroke-linecap="round"/>`:`<path d="M44.5 67q5.5 7 11 0z" fill="#E35D7A"/>`;
+  return `<span class="mascot ${size}" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC6D6"/><stop offset=".55" stop-color="#E7C3FF"/><stop offset="1" stop-color="#B7AAFF"/></linearGradient><linearGradient id="${k}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#F3B33F"/></linearGradient><radialGradient id="${k}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="50" cy="94" rx="24" ry="3.5" fill="#5D4A86" opacity=".12"/>
+  <ellipse cx="18" cy="68" rx="6" ry="8" fill="#D8B9FF" transform="rotate(-20 18 68)"/><ellipse cx="82" cy="68" rx="6" ry="8" fill="#C9B6FF" transform="rotate(20 82 68)"/>
+  <path d="M50 28c22 0 35 16 35 35 0 18-13 28-35 28S15 81 15 63c0-19 13-35 35-35z" fill="url(#${k}b)"/>
+  <ellipse cx="38" cy="42" rx="14" ry="8" fill="url(#${k}h)"/>
+  <ellipse cx="39" cy="91" rx="7.5" ry="3.6" fill="#AE9BF5"/><ellipse cx="61" cy="91" rx="7.5" ry="3.6" fill="#AE9BF5"/>
+  ${eyes}<ellipse cx="31" cy="68" rx="5" ry="3" fill="#FF8FB1" opacity=".55"/><ellipse cx="69" cy="68" rx="5" ry="3" fill="#FF8FB1" opacity=".55"/>${mouth}
+  <g transform="rotate(-12 54 20)"><circle cx="54" cy="20" r="12" fill="url(#${k}c)"/><circle cx="54" cy="20" r="8.6" fill="none" stroke="#E7A12E" stroke-width="1.4" opacity=".7"/><path d="M50 14.5l4 5 4-5M54 19.5v8M50 21.5h8M50 24.5h8" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></span>`;
 }
-document.getElementById('duo').innerHTML=chara('a','happy')+chara('b','happy');
+document.getElementById('duo').innerHTML=mascot('happy','xl');
 })();
 const P=__PAYLOAD__,K='warikan2_gate_key';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
