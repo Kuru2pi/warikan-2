@@ -18,27 +18,28 @@ page = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F6F1F8">
+<meta name="theme-color" content="#FFF6F8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ふたりのワリカン">
 <title>ふたりのワリカン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;color:#27222F;font:400 16px/1.6 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(38% 30% at 12% 6%,#FFD8C9 0%,rgba(255,216,201,0) 70%),radial-gradient(42% 34% at 92% 12%,#DCD3FF 0%,rgba(220,211,255,0) 70%),radial-gradient(48% 40% at 85% 78%,#CBEFE5 0%,rgba(203,239,229,0) 70%),radial-gradient(40% 36% at 8% 70%,#FFD3E5 0%,rgba(255,211,229,0) 70%),#F6F1F8}
-form{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.8);border-radius:32px;padding:30px 24px 24px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 18px 40px rgba(120,90,170,.16),inset 0 1px 0 rgba(255,255,255,.9);text-align:center}
-.duo{display:inline-block;margin-bottom:6px}.mascot{display:inline-block;width:120px;height:120px;line-height:0;animation:bob 3.2s ease-in-out infinite}.mascot svg{width:100%;height:100%;overflow:visible}@keyframes bob{50%{transform:translateY(-5px)}}
-small{display:block;font-family:"Outfit",sans-serif;font-size:10px;letter-spacing:.24em;color:#8E879B}
-h1{font-size:21px;margin:2px 0 4px;font-weight:700;letter-spacing:.06em}p{font-size:12px;color:#8E879B;margin:0 0 18px}
-input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:0;border-radius:18px;background:#fff;min-height:52px;outline:0;text-align:center;box-shadow:0 6px 16px rgba(70,50,110,.08)}
-input[type=password]:focus{box-shadow:0 0 0 3px rgba(157,140,255,.4)}
-label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#8E879B;margin:12px 0 0}
-label.rem input{accent-color:#8A4FC4}
-button{margin-top:16px;width:100%;min-height:54px;border:0;border-radius:20px;background:#27222F;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;box-shadow:0 12px 24px rgba(39,34,47,.25)}
-.err{color:#D9534F;font-size:13px;min-height:20px;margin-top:8px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:#1D1D1F;font:400 16px/1.55 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(90% 360px at 0% 0%,rgba(255,176,196,.36),rgba(255,176,196,0) 70%),radial-gradient(90% 360px at 100% 0%,rgba(190,176,255,.32),rgba(190,176,255,0) 70%),linear-gradient(180deg,#fff 0,#F5F4F7 480px) no-repeat,#F5F4F7}
+form{position:relative;background:#fff;border-radius:28px;padding:22px 22px 24px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 1px 2px rgba(20,16,40,.04),0 8px 24px rgba(20,16,40,.06);text-align:center}
+.duo{display:block;position:relative;margin-bottom:4px}.duo:before{content:"";position:absolute;left:50%;top:0;width:180px;height:150px;margin-left:-90px;background:radial-gradient(closest-side,rgba(255,122,149,.26),rgba(255,122,149,0));filter:blur(6px)}
+.mascot{position:relative;display:inline-block;width:116px;height:116px;line-height:0;animation:bob 3.4s ease-in-out infinite}.mascot svg{width:100%;height:100%;overflow:visible}@keyframes bob{50%{transform:translateY(-4px)}}
+small{display:block;font-family:-apple-system,"SF Pro Text","Helvetica Neue",sans-serif;font-size:11px;letter-spacing:.2em;color:#A1A1A6;font-weight:500}
+h1{font-size:22px;margin:2px 0 4px;font-weight:700;letter-spacing:.02em}p{font-size:13px;color:#6E6E73;margin:0 0 18px}
+input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border:0;border-radius:14px;background:rgba(118,118,128,.1);min-height:50px;outline:0;text-align:center}
+input[type=password]:focus{box-shadow:0 0 0 3px rgba(224,87,125,.25)}
+label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#6E6E73;margin:12px 0 0}
+label.rem input{accent-color:#E0577D}
+button{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:999px;background:#1D1D1F;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 20px rgba(29,29,31,.16)}
+.err{color:#FF3B30;font-size:13px;min-height:20px;margin-top:8px}
 </style>
 </head>
 <body>
