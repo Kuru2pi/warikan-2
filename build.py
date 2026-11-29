@@ -18,33 +18,55 @@ page = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FBF6EF">
+<meta name="theme-color" content="#F6F1F8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ふたりのワリカン">
 <title>ふたりのワリカン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FBF6EF;color:#3B2F2A;font:500 16px/1.6 "Zen Maru Gothic",-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box}
-form{background:#fff;border-radius:28px;padding:28px 24px 22px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 10px 30px rgba(120,84,50,.1);text-align:center}
-.duo{display:inline-flex;margin-bottom:10px}.av{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-weight:900;font-size:19px}.av+.av{margin-left:-12px;box-shadow:0 0 0 3px #fff}
-h1{font-size:22px;margin:0 0 2px;font-weight:900}p{font-size:13px;color:#9B8C80;margin:0 0 18px}
-input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:0;border-radius:16px;background:#FBF6EF;min-height:50px;outline:0;text-align:center}
-input[type=password]:focus{box-shadow:0 0 0 3px #FFC7B4}
-label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#9B8C80;margin:12px 0 0}
-label.rem input{accent-color:#FF7F5C}
-button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:18px;background:#FF7F5C;color:#fff;font:inherit;font-size:17px;font-weight:900;box-shadow:0 8px 18px rgba(232,95,58,.28)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:#27222F;font:400 16px/1.6 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(38% 30% at 12% 6%,#FFD8C9 0%,rgba(255,216,201,0) 70%),radial-gradient(42% 34% at 92% 12%,#DCD3FF 0%,rgba(220,211,255,0) 70%),radial-gradient(48% 40% at 85% 78%,#CBEFE5 0%,rgba(203,239,229,0) 70%),radial-gradient(40% 36% at 8% 70%,#FFD3E5 0%,rgba(255,211,229,0) 70%),#F6F1F8}
+form{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.8);border-radius:32px;padding:30px 24px 24px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 18px 40px rgba(120,90,170,.16),inset 0 1px 0 rgba(255,255,255,.9);text-align:center}
+.duo{display:inline-flex;margin-bottom:12px}.av{display:inline-block;width:76px;height:76px;border-radius:50%;overflow:hidden;line-height:0;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 22px rgba(70,50,110,.15)}.av svg{width:100%;height:100%}.av+.av{margin-left:-18px}
+small{display:block;font-family:"Outfit",sans-serif;font-size:10px;letter-spacing:.24em;color:#8E879B}
+h1{font-size:21px;margin:2px 0 4px;font-weight:700;letter-spacing:.06em}p{font-size:12px;color:#8E879B;margin:0 0 18px}
+input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:0;border-radius:18px;background:#fff;min-height:52px;outline:0;text-align:center;box-shadow:0 6px 16px rgba(70,50,110,.08)}
+input[type=password]:focus{box-shadow:0 0 0 3px rgba(157,140,255,.4)}
+label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#8E879B;margin:12px 0 0}
+label.rem input{accent-color:#8A4FC4}
+button{margin-top:16px;width:100%;min-height:54px;border:0;border-radius:20px;background:#27222F;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;box-shadow:0 12px 24px rgba(39,34,47,.25)}
 .err{color:#D9534F;font-size:13px;min-height:20px;margin-top:8px}
 </style>
 </head>
 <body>
-<form id="f"><span class="duo"><span class="av" style="background:#3FA796">く</span><span class="av" style="background:#E4789F">る</span></span><h1>ふたりのワリカン</h1><p>合言葉を入れてください</p>
+<form id="f"><span class="duo" id="duo"></span><small>FUTARI WARIKAN</small><h1>ふたりのワリカン</h1><p>合言葉を入れてください</p>
 <input type="password" id="pw" autocomplete="current-password" required autofocus>
 <label class="rem"><input type="checkbox" id="rem" checked>この端末で記憶する</label>
 <button type="submit" id="go">開く</button><div class="err" id="err"></div></form>
 <script>
+// 合言葉の画面のミニキャラ。アプリ本体と名前がぶつからないよう関数の中に閉じ込める
+(()=>{
+const HAIR={a:'#4A3428',b:'#5C3A48'},CHARA_BG={a:'#CDEFE5',b:'#FCD7E6'};
+function chara(id,mood='normal',size=''){
+  const h=HAIR[id]||'#444';
+  const back=id==='b'?`<path d="M12 40C9 19 21 11 32 11s23 8 20 29l2 16c-6 2-10 0-12-4H22c-2 4-6 6-12 4z" fill="${h}"/>`:'';
+  const front=id==='b'
+    ?`<path d="M15 35c0-13 8-20 17-20s17 7 17 20c-3-6-8-9-14-9-2 3-8 4-12 2-4 1-7 4-8 7z" fill="${h}"/><circle cx="45" cy="19" r="4.4" fill="#FFD66B"/><circle cx="47.2" cy="17.6" r="3.8" fill="${h}"/>`
+    :`<path d="M14 37c-1-15 8-23 18-23s19 8 18 23c-3-6-6-9-10-10-4 4-12 4-16 0-4 1-8 4-10 10z" fill="${h}"/><path d="M31 14c-3-6 4-10 7-6 2 3-1 6-3 4" fill="none" stroke="${h}" stroke-width="2.6" stroke-linecap="round"/>`;
+  const eyes=mood==='happy'
+    ?`<path d="M23 39q2.5-3.2 5 0M36 39q2.5-3.2 5 0" fill="none" stroke="#3B2F2A" stroke-width="2" stroke-linecap="round"/>`
+    :`<ellipse cx="25.5" cy="38.5" rx="1.9" ry="2.5" fill="#3B2F2A"/><ellipse cx="38.5" cy="38.5" rx="1.9" ry="2.5" fill="#3B2F2A"/><circle cx="26.1" cy="37.6" r=".7" fill="#fff"/><circle cx="39.1" cy="37.6" r=".7" fill="#fff"/>`;
+  const mouth=mood==='happy'?`<path d="M28.5 44q3.5 5 7 0z" fill="#E8706F"/>`
+    :mood==='sweat'?`<path d="M28.5 46q1.75-1.6 3.5 0t3.5 0" fill="none" stroke="#3B2F2A" stroke-width="1.6" stroke-linecap="round"/>`
+    :`<path d="M29.5 45q2.5 2 5 0" fill="none" stroke="#3B2F2A" stroke-width="1.6" stroke-linecap="round"/>`;
+  const sweat=mood==='sweat'?`<path d="M50 27c2 3 3 5 1.5 6.5s-4 0-3.5-2c.3-1.5 1-2.6 2-4.5z" fill="#9FD3FF"/>`:'';
+  return `<span class="av av-${id} ${size}" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${CHARA_BG[id]||'#eee'}"/><g transform="translate(32 35) scale(1.12) translate(-32 -35)">${back}<ellipse cx="32" cy="37.5" rx="16.5" ry="15.5" fill="#FFE7D9"/>${front}<ellipse cx="21.5" cy="43" rx="3" ry="1.8" fill="#FF9AAE" opacity=".55"/><ellipse cx="42.5" cy="43" rx="3" ry="1.8" fill="#FF9AAE" opacity=".55"/>${eyes}${mouth}${sweat}</g></svg></span>`;
+}
+document.getElementById('duo').innerHTML=chara('a','happy')+chara('b','happy');
+})();
 const P=__PAYLOAD__,K='warikan2_gate_key';
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(raw){const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
