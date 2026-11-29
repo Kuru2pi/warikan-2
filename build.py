@@ -18,21 +18,29 @@ page = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f312c">
+<meta name="theme-color" content="#FBF6EF">
 <meta name="robots" content="noindex,nofollow">
-<title>ワリカン帳</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ふたりのワリカン">
+<title>ふたりのワリカン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10372f;color:#fff;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box}
-form{background:#fff;color:#16302b;border-radius:19px;padding:24px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 15px 60px #0004}
-h1{font-size:22px;margin:0 0 4px}p{font-size:13px;color:#65746d;margin:0 0 16px}
-input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d5e0d8;border-radius:10px;min-height:46px}
-label.rem{display:flex;gap:8px;align-items:center;font-size:13px;color:#65746d;margin:12px 0 0}
-button{margin-top:14px;width:100%;min-height:46px;border:0;border-radius:12px;background:#1b6955;color:#fff;font:inherit;font-weight:700}
-.err{color:#ba4f44;font-size:13px;min-height:20px;margin-top:8px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FBF6EF;color:#3B2F2A;font:500 16px/1.6 "Zen Maru Gothic",-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;padding:16px;box-sizing:border-box}
+form{background:#fff;border-radius:28px;padding:28px 24px 22px;width:min(360px,100%);box-sizing:border-box;box-shadow:0 10px 30px rgba(120,84,50,.1);text-align:center}
+.duo{display:inline-flex;margin-bottom:10px}.av{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-weight:900;font-size:19px}.av+.av{margin-left:-12px;box-shadow:0 0 0 3px #fff}
+h1{font-size:22px;margin:0 0 2px;font-weight:900}p{font-size:13px;color:#9B8C80;margin:0 0 18px}
+input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border:0;border-radius:16px;background:#FBF6EF;min-height:50px;outline:0;text-align:center}
+input[type=password]:focus{box-shadow:0 0 0 3px #FFC7B4}
+label.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#9B8C80;margin:12px 0 0}
+label.rem input{accent-color:#FF7F5C}
+button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:18px;background:#FF7F5C;color:#fff;font:inherit;font-size:17px;font-weight:900;box-shadow:0 8px 18px rgba(232,95,58,.28)}
+.err{color:#D9534F;font-size:13px;min-height:20px;margin-top:8px}
 </style>
 </head>
 <body>
-<form id="f"><h1>ワリカン帳</h1><p>パスワードを入力してください</p>
+<form id="f"><span class="duo"><span class="av" style="background:#3FA796">く</span><span class="av" style="background:#E4789F">る</span></span><h1>ふたりのワリカン</h1><p>合言葉を入れてください</p>
 <input type="password" id="pw" autocomplete="current-password" required autofocus>
 <label class="rem"><input type="checkbox" id="rem" checked>この端末で記憶する</label>
 <button type="submit" id="go">開く</button><div class="err" id="err"></div></form>
